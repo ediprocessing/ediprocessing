@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ediprocessing.org logo">
+  <title>ediprocessing.org</title>
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="0.55" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- soft rounded card -->
+  <rect x="32" y="64" width="448" height="384" rx="64" ry="64" fill="#ffffff" stroke="url(#g1)" stroke-width="10"/>
+
+  <!-- inner shadow glow -->
+  <rect x="56" y="88" width="400" height="336" rx="48" ry="48" fill="url(#g1)" opacity="0.06"/>
+
+  <!-- envelope flap -->
+  <path d="M64 168 L256 296 L448 168" fill="none" stroke="url(#g2)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- pulse / heartbeat line -->
+  <path d="M64 360 H160 L192 296 L232 408 L280 248 L320 360 H448"
+        fill="none"
+        stroke="url(#g1)"
+        stroke-width="16"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <!-- accent dots representing data segments -->
+  <circle cx="120" cy="200" r="10" fill="#0f766e"/>
+  <circle cx="256" cy="200" r="10" fill="#0ea5e9"/>
+  <circle cx="392" cy="200" r="10" fill="#6366f1"/>
+</svg>

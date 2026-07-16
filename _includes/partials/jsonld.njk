@@ -1,0 +1,98 @@
+{%- set isHome = (page.url == "/") -%}
+{%- set crumbs = page.url | crumbs -%}
+
+{%- set graph = [] -%}
+
+{# Organization #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "{{ site.url }}/#organization",
+  "name": "{{ site.name }}",
+  "url": "{{ site.url }}/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "{{ site.url }}/assets/img/logo.svg",
+    "width": 512,
+    "height": 512
+  },
+  "description": "{{ site.description }}"
+}
+</script>
+
+{# WebSite + SearchAction (search-engine-friendly site identity) #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "{{ site.url }}/#website",
+  "url": "{{ site.url }}/",
+  "name": "{{ site.name }}",
+  "description": "{{ site.description }}",
+  "inLanguage": "en",
+  "publisher": { "@id": "{{ site.url }}/#organization" }
+}
+</script>
+
+{%- if isHome -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "{{ site.url }}/#webpage",
+  "url": "{{ site.url }}/",
+  "name": "{{ pageTitle }}",
+  "description": "{{ pageDescription }}",
+  "isPartOf": { "@id": "{{ site.url }}/#website" },
+  "about": { "@id": "{{ site.url }}/#organization" },
+  "inLanguage": "en"
+}
+</script>
+{%- else -%}
+
+{# BreadcrumbList #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" }
+    {%- for c in crumbs -%},
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index + 1 }},
+      "name": "{{ c.slug | readableTitle }}",
+      "item": "{{ site.url }}{{ c.href }}"
+    }
+    {%- endfor %}
+  ]
+}
+</script>
+
+{# TechArticle (more specific than Article for technical content) #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "{{ site.url }}{{ page.url }}#article",
+  "headline": "{{ pageTitle }}",
+  "description": "{{ pageDescription }}",
+  "url": "{{ site.url }}{{ page.url }}",
+  "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
+  "image": "{{ site.url }}/assets/img/logo.svg",
+  "datePublished": "{{ lastModified }}",
+  "dateModified": "{{ lastModified }}",
+  "inLanguage": "en",
+  "isPartOf": { "@id": "{{ site.url }}/#website" },
+  "publisher": { "@id": "{{ site.url }}/#organization" },
+  "author": {
+    "@type": "Person",
+    "name": "EDI Processing",
+    "url": "https://github.com/ediprocessing"
+  },
+  "proficiencyLevel": "Expert",
+  "keywords": "EDI, X12, CPT, ICD-10, HCPCS, medical billing, claim scrubbing, HIPAA, healthcare automation, Python"
+}
+</script>
+{%- endif %}

@@ -1,0 +1,15 @@
+{% set crumbs = page.url | crumbs %}
+{% if crumbs.length %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    {% for c in crumbs %}
+      {% if loop.last %}
+        <li aria-current="page">{{ c.slug | readableTitle }}</li>
+      {% else %}
+        <li><a href="{{ c.href }}">{{ c.slug | readableTitle }}</a></li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}

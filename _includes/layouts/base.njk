@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  {%- set autoSlug = page.fileSlug -%}
+  {%- if page.url == "/" %}{% set autoSlug = "" %}{% endif -%}
+  {%- if title %}{% set pageTitle = title %}
+  {%- elif autoSlug %}{% set pageTitle = autoSlug | readableTitle %}
+  {%- else %}{% set pageTitle = site.title %}{% endif -%}
+  {%- set pageDescription = description or site.description -%}
+  {%- set isHome = (page.url == "/") -%}
+  {%- set ogType = "website" if isHome else "article" -%}
+  {%- set fullTitle = pageTitle if isHome else pageTitle + " — " + site.name -%}
+
+  <title>{{ fullTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <meta name="theme-color" content="{{ site.themeColor }}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="generator" content="Eleventy">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="{{ ogType }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.url }}/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ pageTitle }} — ediprocessing.org">
+  <meta property="og:locale" content="en_US">
+  {%- if not isHome %}
+  <meta property="article:modified_time" content="{{ lastModified }}">
+  {% endif %}
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ pageTitle }}">
+  <meta name="twitter:description" content="{{ pageDescription }}">
+  <meta name="twitter:image" content="{{ site.url }}/og-image.png">
+
+  <!-- Icons & PWA -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="EDI Processing">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="color-scheme" content="light">
+
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="stylesheet" href="/assets/css/site.css?v={{ assets['/assets/css/site.css'] }}">
+
+  {% include "partials/jsonld.njk" %}
+</head>
+<body>
+  {% include "partials/header.njk" %}
+
+  <main id="main" class="site-main">
+    {{ content | safe }}
+  </main>
+
+  {% include "partials/footer.njk" %}
+
+  <script src="/assets/js/enhance.js?v={{ assets['/assets/js/enhance.js'] }}" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => { /* offline-first is best-effort */ });
+      });
+    }
+  </script>
+</body>
+</html>

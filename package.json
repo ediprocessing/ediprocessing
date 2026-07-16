@@ -1,0 +1,22 @@
+{
+  "name": "ediprocessing-org",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Medical Billing & Claim Scrubbing Automation (CPT/ICD-10/X12) — static site.",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve --port=8080",
+    "clean": "rm -rf _site",
+    "deploy": "npm run clean && npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@11ty/eleventy-navigation": "^0.3.5",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.0.1",
+    "markdown-it-attrs": "^4.3.1",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-task-lists": "^2.1.1"
+  }
+}
